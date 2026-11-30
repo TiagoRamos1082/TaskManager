@@ -69,4 +69,14 @@ class TaskServiceTest extends TestCase
 
         $service->changeStatus(1);
     }
+
+    public function testMustRejectTaskTitleContainingOnlyWhitespace(): void
+    {
+        $service = new TaskService();
+
+        $this->expectException(Exception::class);
+        $this->expectExceptionMessage("Titulo invalido!");
+
+        $service->createTask("   ");
+    }
 }
