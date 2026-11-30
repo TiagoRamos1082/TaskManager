@@ -29,7 +29,7 @@ class TaskService
 
     public function createTask(string $title): bool
     {
-        if(empty($title)){
+        if (trim($title) === '') {
             throw new Exception("Titulo invalido!");
         }
 
